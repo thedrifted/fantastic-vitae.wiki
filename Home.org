@@ -1,0 +1,34 @@
+Welcome to the fantastic-vitae wiki!
+
+
+01/08/21
+
+Need to take my mind off of couple of things. I need something else to obsess about than my insecurities and absurdities of life. I will start  with hacking the shit out of Lame in HTB. Also, I deleted my coding journal from my system. Lesson learnt, so moving to Github.
+
+Let the hacking begin.
+
+Nmap scan of the tcp ports has resulted in 4 open ports
+
+* 21 ftp vsFTPd 2.3.4
+* 22 ssh OpenSSH 4.7p1 Debian 8ubuntu1 (protocol 2.0)
+* 139 SMB over netbios Samba smbd 3.0.20-Debian
+* 445 SMB directly over tcp
+* 3632  distccd v1 ((GNU) 4.2.4 (Ubuntu 4.2.4-1ubuntu4))
+
+What is distccd?
+Distributed compiler for network clients. Looks interesting
+OS:- Unix 
+
+Looking at the attack surface,
+1. Both samba and ftp can be used to transfer malicious files if the protocol has been setup incorrectly. (after 3 actually)
+2. Samba and ftp protocol versions can be looked up for exploits
+3. distccd can be looked up for known exploits
+4. SSH protocol version for known vulnerabilities (less likely)
+5. Brute force attack using common username and password on ssh
+
+Starting with distccd.
+Simple search for distccd in Searchsploit resulted in nothing. Searching for distcc resulted in one known command execution vulnerabilty. Its a Metasploit module tho. Nmap has a script for distcc. Voila!! The Nmap script found a remote code execution vulnerability but need to escalate to a privileged user . How does the Nmap script work? Lets me study the CVE.
+
+02/08/21
+
+The CVE passes a string. I tried sending the string via and it works. However on changing the command it returns nothing. There is more happening here. For now I have triggered reverse shell using the Nmap script and upgraded the shell using python. Let me start with privilege escalation.
