@@ -30,4 +30,4 @@ Simple search for distccd in Searchsploit resulted in nothing. Searching for dis
 
 02/08/21
 
-The CVE passes a string. I tried sending the string via and it works. However on changing the command it returns nothing. There is more happening here. For now I have triggered reverse shell using the Nmap script and upgraded the shell using python. Let me start with privilege escalation.
+The CVE passes a string. I tried sending the string via Netcat and it works. However on changing the command it returns nothing. There is more happening here. For now I have triggered reverse shell using the Nmap script and upgraded the shell using python. Let me start with privilege escalation.
