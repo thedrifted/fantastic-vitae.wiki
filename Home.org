@@ -79,11 +79,16 @@ service uid:1002
 |_  http/1.1
 
 
-Gobuster couldn't find any thing on the web server. There is only a index.html page.
+Gobuster couldn't find any thing on the web server. There is only an index.html page.
 
 There is one remote code execution attack for nginx but it is for an older version. Will get back to this later.
 
 Let try smtp 
+
+05/08/21
+
+After reading the writeup for brainfuck, I realized that ip address and domain name don't always have a one to one mapping. Multiple domain names to correspond to same ip (virtual hosting). Although I knew about it but what I didn't know was how common it was. As a result the host header plays an important role in server configuration. The server can be configured to serve different website based on different host header.
+On adding the ip for brainfuck and the url returned by NMAP to the hosts file, the website is working fine now.
 
 
 
