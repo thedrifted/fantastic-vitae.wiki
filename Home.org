@@ -90,6 +90,30 @@ Let try smtp
 After reading the writeup for brainfuck, I realized that ip address and domain name don't always have a one to one mapping. Multiple domain names to correspond to same ip (virtual hosting). Although I knew about it but what I didn't know was how common it was. As a result the host header plays an important role in server configuration. The server can be configured to serve different website based on different host header.
 On adding the ip for brainfuck and the url returned by NMAP to the hosts file, the website is working fine now.
 
+Found an email in the certificate
 
+orestis@brainfuck.htb
 
+Starting gobusters now.
 
+/index.php            (Status: 301) [Size: 0] [--> https://brainfuck.htb/]
+/wp-admin             (Status: 301) [Size: 194] [--> https://brainfuck.htb/wp-admin/]
+/wp-content           (Status: 301) [Size: 194] [--> https://brainfuck.htb/wp-content/]
+/wp-includes          (Status: 301) [Size: 194] [--> https://brainfuck.htb/wp-includes/]
+/xmlrpc.php           (Status: 405) [Size: 42]                                          
+                                                   
+
+Skipping brainfuck for now. I have read too much of the walk through and would rather come back to this after I am done with other machines.
+
+Starting with Shocker
+
+Partial NMAP scan has revealed an open http port. I have started Gobuster with common wordlist. 
+
+Found directory:-
+/cgi-bin/
+/server-status/
+
+80/tcp open apache/2.4.18 (ubuntu)
+2222/tcp open  ssh     OpenSSH 7.2p2 Ubuntu 4ubuntu2.2 (Ubuntu Linux; protocol 2.0)
+
+Gobusters couldn't find anything else.
