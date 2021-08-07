@@ -117,3 +117,16 @@ Found directory:-
 2222/tcp open  ssh     OpenSSH 7.2p2 Ubuntu 4ubuntu2.2 (Ubuntu Linux; protocol 2.0)
 
 Gobusters couldn't find anything else.
+
+07/08/21
+
+Pawned Bashed.
+Started with Nibbles.
+It has a http web server. Root directory has a hello world page but the comments in the html page points to a directory called nibbleblog.
+Nibbleblog is an engine based on php for creating blog.
+
+80/tcp apache 2.4.18/ubuntu running nibble engine v4.0.3
+22/tcp ssh
+
+Initial analysis of the page shows that the page uses php script to query a db. sql injection?
+ 
