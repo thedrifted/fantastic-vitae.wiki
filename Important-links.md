@@ -1,0 +1,1 @@
+https://www.pentestpartners.com/security-blog/how-to-kerberoast-like-a-boss/
